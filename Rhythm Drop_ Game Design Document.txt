@@ -1,0 +1,52 @@
+﻿Rhythm Drop: Game Design Document
+
+
+1. Executive Summary
+Rhythm Drop transforms a simple alignment task into a high-stakes, rhythm-driven trance state. Players build a tower by dropping moving blocks. Precision is rewarded, while slight errors permanently reduce the playable surface area, increasing the game's difficulty dynamically based on player performance.
+
+
+2. Core Gameplay Mechanics
+* The Core Input: A single tap drops the currently oscillating block onto the tower below.
+* The Slice: If the dropped block overhangs the block beneath it, the overhanging portion is sliced off and falls away. The next block to appear will match this newly reduced size.
+* The Perfect Drop: Landing a block perfectly flush with the one below triggers a musical chord and slightly widens the next block, offering a chance to recover lost surface area.
+* The Flow State: The speed of the oscillating block increases gradually, turning the game from a slow visual alignment puzzle into an auditory rhythm challenge.
+
+
+3. Visual and Aesthetic Identity
+The game utilizes a modern, minimalist aesthetic. The shapes are stark and geometric, avoiding unnecessary textures. The color palette incorporates a sleek, corporate design philosophy, using solid tones that shift smoothly as the tower grows higher, maintaining a clean visual field that does not distract from the high-speed gameplay.
+
+
+4. Difficulty Scaling and Progression
+Milestone (Blocks)
+	Movement Speed
+	Audio Track
+	Tolerance for Error
+ 
+	1 - 10
+	0.5x (Leisurely)
+	Ambient, slow beat
+	High (Block is wide)
+	11 - 30
+	1.0x (Standard)
+	Mid-tempo rhythm
+	Medium
+	31 - 50+
+	2.0x (Frenetic)
+	Upbeat, driving synth
+	Extremely Low (Block is likely tiny)
+	
+
+5. Technical Considerations
+// Pseudo-code for Slicing Mechanic
+function calculateDrop(movingBlock, stationaryBlock) {
+   let overhang = calculateOverlap(movingBlock, stationaryBlock);
+   if (overhang > 0) {
+       sliceBlock(movingBlock, overhang);
+       spawnFallingDebris(overhang);
+       currentWidth -= overhang;
+       playMissSound();
+   } else if (overhang === 0) {
+       triggerPerfectCombo();
+       playPerfectChord();
+   }
+}

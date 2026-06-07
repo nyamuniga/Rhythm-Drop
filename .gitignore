@@ -1,0 +1,18 @@
+# Rust build artifacts
+/target/
+
+# macOS metadata
+.DS_Store
+**/.DS_Store
+
+# Rust backup files from fmt
+**/*.rs.bk
+
+# Editor directories
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# cargo-bundle output is inside target, already covered above
+# Cargo.lock is intentionally committed for binary crates

@@ -1,0 +1,25 @@
+[package]
+name = "rhythm-drop"
+version = "0.1.0"
+edition = "2021"
+authors = ["nyamuniga"]
+description = "A precision rhythm block-stacking game"
+
+[[bin]]
+name = "rhythm-drop"
+path = "src/main.rs"
+
+[package.metadata.bundle]
+name = "Rhythm Drop"
+identifier = "com.nyamuniga.rhythm-drop"
+icon = ["icon.icns"]
+version = "0.1.0"
+short_description = "Precision rhythm stacking game"
+long_description = "Drop oscillating blocks onto a growing tower. Perfect drops widen your platform. Misses shrink it. Survive."
+category = "public.app-category.games"
+osx_minimum_system_version = "10.14"
+
+[dependencies]
+macroquad = { version = "0.4", features = ["audio"] }
+image = { version = "0.24", default-features = false, features = ["png"] }
+
